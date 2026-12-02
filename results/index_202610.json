@@ -1,5 +1,5 @@
 {
-  "release_version": "3.0.0",
+  "release_version": "3.1.0",
   "data_vintage": "2026-10",
   "frequency": "monthly",
   "macro_calendar": {
@@ -113,11 +113,15 @@
       "results/extensions/hac_bandwidth_sensitivity.csv",
       "results/extensions/link1_exploratory_influence.csv",
       "results/extensions/symmetric_responses.csv"
-    ]
+    ],
+    "publication_assets": "docs/exhibits.csv",
+    "variable_dictionary": "data/metadata/variable_dictionary.csv"
   },
   "commands": {
     "core": "python scripts/reproduce_202610.py --output <empty-run-dir> --core",
     "validate": "python scripts/reproduce_validation.py <core-run-dir> <empty-validation-dir>",
-    "extensions": "python scripts/reproduce_extensions.py <core-run-dir> config/extensions_202610.json config/extensions_202610.sha256 <empty-extensions-dir>"
+    "extensions": "python scripts/reproduce_extensions.py <core-run-dir> config/extensions_202610.json config/extensions_202610.sha256 <empty-extensions-dir>",
+    "figures": "python scripts/reproduce_figures.py --output run/figures",
+    "tables": "python scripts/reproduce_tables.py --output run/tables"
   }
 }

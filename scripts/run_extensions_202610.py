@@ -1,6 +1,4 @@
 """October 2026 prespecified extensions using the original Phase 2B kernels."""
-import argparse
-from datetime import datetime, timezone
 from hashlib import sha256
 import json
 import os
@@ -14,9 +12,7 @@ for name in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
 
 import numpy as np
 import pandas as pd
-import scipy
 from scipy.stats import norm
-import statsmodels
 import statsmodels.api as sm
 from statsmodels.stats.outliers_influence import variance_inflation_factor
 
@@ -26,8 +22,6 @@ NAMES = ("Fuel", "PPI", "CPI")
 BASIS = ("symmetric", "rise", "fall", "rise_minus_fall")
 
 
-def hashed(path):
-    return sha256(path.read_bytes()).hexdigest()
 
 
 def require(condition, message):
@@ -43,29 +37,6 @@ def close(a, b, message):
     np.testing.assert_allclose(a, b, rtol=2e-9, atol=2e-12, equal_nan=True, err_msg=message)
 
 
-def verify_registration(folder):
-    path = folder / "prespecification.json"
-    expected = (folder / "prespecification.sha256").read_text().split()[0]
-    require(hashed(path) == expected, "Prespecification hash mismatch")
-    plan = json.loads(path.read_text(encoding="utf-8"))
-    core = ROOT / plan["core_release"]
-    second = ROOT / plan["validation_release"]
-    receipts = {}
-    for directory, hash_field in [(core, "outputs_sha256"), (second, "output_hashes")]:
-        receipt_path = directory / "reproduction.json"
-        receipts[receipt_path.relative_to(ROOT).as_posix()] = hashed(receipt_path)
-        original = json.loads(receipt_path.read_text(encoding="utf-8"))
-        for relative, expected_hash in original[hash_field].items():
-            require(hashed(directory / relative) == expected_hash, f"Prior stage output changed: {relative}")
-        if "report_sha256" in original:
-            require(hashed(directory / "第二轮实验总报告.md") == original["report_sha256"], "Second-wave report changed")
-    prior = json.loads((core / "reproduction.json").read_text(encoding="utf-8"))
-    require(prior["baseline"] == "PASS" and not prior["frozen_failures"], "Core reproduction is not accepted")
-    for sample in ("long", "short"):
-        relative = f"{plan['input_release']}/{sample}_sample_transformed.csv"
-        receipts[relative] = hashed(ROOT / relative)
-        require(receipts[relative] == prior["inputs_and_code_sha256"][relative], f"Input changed: {sample}")
-    return plan, core, second, receipts
 
 
 def read_months(path, span):
@@ -292,112 +263,3 @@ def link1(short, plan, core):
                                    analysis_role="FULL_SAMPLE_REFERENCE" if not drop else "EXPLORATORY_INFLUENCE"))
     return pd.DataFrame(output)
 
-
-def compare_benchmarks(hac, bootstrap, windows, pairs, mechanics, core_release, validation_release):
-    core = pd.read_csv(core_release / "primary_lp_comparison.csv").sort_values(["outcome", "response_type", "horizon"])
-    filt = hac.scenario.eq("full_sample") & hac.component.eq("symmetric") & hac.hac_policy.eq("PRIMARY")
-    response = hac.loc[filt].sort_values(["outcome", "response_type", "horizon"])
-    for a, b in [("estimate", "estimate_new"), ("hac_se", "hac_se_new"), ("hac_raw_p", "raw_p_new"),
-                 ("hac_ci_low", "hac_ci_low_new"), ("hac_ci_high", "hac_ci_high_new"),
-                 ("fdr_q", "fdr_q_new"), ("holm_p", "holm_p_new"), ("N", "N_new")]:
-        close(response[a], core[b], f"Full-sample LP benchmark {a}")
-    boot = bootstrap.loc[bootstrap.scenario.eq("full_sample") & bootstrap.component.eq("symmetric") &
-                         bootstrap.block_length.eq(12)].sort_values(["outcome", "response_type", "horizon"])
-    for field in ("bootstrap_se", "bootstrap_ci_low", "bootstrap_ci_high", "bootstrap_p"):
-        close(boot[field], core[field+"_new"], f"Full-sample LP MBB benchmark {field}")
-    prior_joint = pd.read_csv(core_release / "primary_joint_tests.csv").query("scenario == 'full_new'")
-    for label, new, ref, key, cols in [
-        ("joint", windows[windows.scenario.eq("full_sample")], prior_joint,
-         ["outcome", "block_length", "window"], ["wald_statistic", "raw_p", "fdr_q", "holm_p"]),
-        ("hierarchy", pairs[pairs.scenario.eq("full_sample")], pd.read_csv(
-            validation_release / "phase2b/price_hierarchy_tests.csv").query("vintage == '2026-10'").rename(
-             columns={"difference": "estimate"}).assign(contrast=lambda f: f.contrast.replace(
-                 dict(zip(["d_fuel_power_inflation minus d_ppi_inflation",
-                           "d_fuel_power_inflation minus d_cpi_inflation",
-                           "d_ppi_inflation minus d_cpi_inflation"], PAIR_LABELS)))),
-         ["contrast", "block_length", "horizon"], ["estimate", "bootstrap_se", "bootstrap_ci_low", "bootstrap_ci_high",
-                                                   "bootstrap_p", "fdr_q", "holm_p", "N"]),
-        ("Link1", mechanics[mechanics.scenario.eq("full_sample")],
-         pd.read_csv(core_release / "customs_link1.csv").query("scenario == 'full_new' and record_type == 'cumulative'").rename(
-             columns={"maxlags": "bandwidth", "coefficient": "estimate", "hac_ci_low": "ci_low", "hac_ci_high": "ci_high"}),
-         ["quantity_order", "bandwidth"], ["N", "estimate", "hac_se", "ci_low", "ci_high"]),
-    ]:
-        f, g = new.set_index(key).sort_index(), ref.set_index(key).sort_index()
-        require(f.index.equals(g.index), f"Frozen comparator keys differ: {label}")
-        close(f[cols], g[cols], f"Frozen comparator statistics: {label}")
-
-
-def run(folder):
-    plan, previous, validation, inputs = verify_registration(folder)
-    final = folder / "results"
-    require(not final.exists(), "Use a new folder with a copy of the sealed registration for another run")
-    audit = ROOT / "private_work/extensions_2026-10" / folder.name / (
-        "run_" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%f"))
-    audit.mkdir(parents=True)
-    os.environ["RMB_R3_WORKDIR"] = str(audit)
-    import phase2b_core as core
-
-    bootstrap_policy = plan["inference"]["bootstrap"]
-    require((core.B, core.SEED, list(core.BLOCKS), core.YLIST, core.SHOCK) ==
-            (bootstrap_policy["reps"], bootstrap_policy["seed"], bootstrap_policy["blocks"],
-             plan["sample"]["outcomes"], plan["sample"]["shock"]), "Original model and registered policy disagree")
-    path = ROOT / plan["input_release"]
-    long, short = (read_months(path / f"{name}_sample_transformed.csv", plan["sample"][name])
-                   for name in ("long", "short"))
-    designs, expanded, boot_designs, memberships, diagnostics = construct(long, plan)
-    simulations = {}
-    core.DATA = audit
-    for block in core.BLOCKS:
-        paths, failed = core.boot(boot_designs, "long", block)
-        if failed or not all(np.isfinite(x).all() and x.shape == (core.B, 13) for x in paths.values()):
-            write(pd.DataFrame(failed), audit / f"failure_L{block}.csv")
-            raise ValueError(f"Prespecified effective-draw gate failed at block {block}; see {audit}")
-        simulations[block] = paths
-    print(f"BOOTSTRAP_COMPLETE={audit}", flush=True)
-    hac, mbb, windows, hierarchy, sign_hierarchy = intervals(designs, expanded, simulations, plan, core)
-    estimates = link1(short, plan, core)
-    compare_benchmarks(hac, mbb, windows, hierarchy, estimates, previous, validation)
-    print("FROZEN_BENCHMARKS_PASS", flush=True)
-    keys = ["scenario", "outcome", "component", "response_type", "horizon", "N", "estimate"]
-    primary_hac = hac[hac.hac_policy.eq("PRIMARY")].drop(columns=["fdr_q", "holm_p"])
-    merged = mbb.merge(primary_hac, on=keys, validate="many_to_one")
-    # Carry the original HAC family adjustments separately from the new equality families.
-    adjusted = hac[hac.hac_policy.eq("PRIMARY")][keys+["fdr_q", "holm_p"]].rename(
-        columns={"fdr_q": "hac_fdr_q", "holm_p": "hac_holm_p"})
-    merged = merged.merge(adjusted, on=keys, validate="many_to_one")
-    stage = audit / "results"
-    stage.mkdir()
-    tables = {
-        "symmetric_responses": merged[merged.component.eq("symmetric")],
-        "extreme_period_short_window_tests": windows,
-        "extreme_period_paired_hierarchy": hierarchy,
-        "link1_exploratory_influence": estimates,
-        "asymmetric_responses_and_tests": merged[merged.scenario.eq("full_sample")],
-        "asymmetric_direction_hierarchy": sign_hierarchy,
-        "hac_bandwidth_sensitivity": hac,
-        "estimation_calendar": memberships,
-        "asymmetry_design_diagnostics": diagnostics,
-    }
-    for name, frame in tables.items():
-        write(frame, stage / f"{name}.csv")
-    manifest = dict(plan_sha256=hashed(folder/"prespecification.json"), input_hashes=inputs,
-                    completed_utc=datetime.now(timezone.utc).isoformat(),
-                    code_sha256={s: hashed(ROOT/s) for s in [
-                        "scripts/run_extensions_202610.py", "scripts/reestimate_core_202610.py",
-                        "src/science/phase2b_core.py", "src/science/design_construction.py",
-                        "src/science/phase15_common.py", "config/phase2b_prespecified_inference_policy.json"]},
-                    checks={"benchmarks": "PASS", "same_sample_and_nested": "PASS",
-                            "bootstrap_effective_per_path_each_block": core.B, "bootstrap_rank_failures": 0},
-                    environment=dict(python=sys.version.split()[0], numpy=np.__version__, pandas=pd.__version__,
-                                     statsmodels=statsmodels.__version__, scipy=scipy.__version__),
-                    result_sha256={p.name: hashed(p) for p in sorted(stage.glob("*.csv"))},
-                    local_audit_path=audit.relative_to(ROOT).as_posix())
-    (stage / "reproduction.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
-    stage.rename(final)
-    print(f"EXTENSIONS_READY={final}", flush=True)
-
-
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("registered_folder", type=Path)
-    run(parser.parse_args().registered_folder.resolve())

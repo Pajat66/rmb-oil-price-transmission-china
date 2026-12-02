@@ -1,31 +1,38 @@
 {
   "title": "Renminbi-denominated oil-price movements and inflation dynamics across China's price system",
-  "version": "v3.0.0",
+  "version": "v3.1.0",
   "upload_type": "software",
   "creators": [
     {
-      "name": "Zhou, Xuehua"
+      "name": "Zhou, Xuehua",
+      "affiliation": "School of Computer, North China Institute of Aerospace Engineering, Langfang, Hebei, China"
     },
     {
-      "name": "Zhang, Baoping"
+      "name": "Zhang, Baoping",
+      "affiliation": "School of Computer, North China Institute of Aerospace Engineering, Langfang, Hebei, China"
     },
     {
-      "name": "Li, Zhongfan"
+      "name": "Li, Zhongfan",
+      "affiliation": "School of Computer, North China Institute of Aerospace Engineering, Langfang, Hebei, China"
     },
     {
-      "name": "Yao, Yuechao"
+      "name": "Yao, Yuechao",
+      "affiliation": "School of Computer, North China Institute of Aerospace Engineering, Langfang, Hebei, China"
     },
     {
-      "name": "Zhang, Hanming"
+      "name": "Zhang, Hanming",
+      "affiliation": "School of Computer, North China Institute of Aerospace Engineering, Langfang, Hebei, China"
     },
     {
-      "name": "Wang, Huijuan"
+      "name": "Wang, Huijuan",
+      "affiliation": "School of Computer, North China Institute of Aerospace Engineering, Langfang, Hebei, China"
     },
     {
-      "name": "Yuan, Quanbo"
+      "name": "Yuan, Quanbo",
+      "affiliation": "College of Intelligence and Computing, Tianjin University, Tianjin, China"
     }
   ],
-  "description": "<p>Replication data and code for the October 2026 analysis. Contains the historical and October data inputs, analysis-ready monthly data, model and sensitivity code, and numerical results. The macroeconomic sample covers January 1998 to October 2026 and the customs sample covers January 2015 to October 2026. The license label describes a mixed archive. MIT applies to author software and CC BY 4.0 to author-generated statistical results. Third-party data retain their original attribution and applicable provider terms.</p>",
+  "description": "<p>Replication materials for the October 2026 study. The archive includes attributed historical and October source inputs, analysis-ready monthly data, estimation and inference code, numerical results, and materials for Figures 1–14, Tables 1–6, and the supplementary figures, tables, and Data S1. The macro sample covers January 1998 to October 2026 and the customs sample covers January 2015 to October 2026.</p><p>MIT applies to the author software. CC BY 4.0 applies to author-generated statistical results. Third-party observations retain applicable provider terms.</p>",
   "access_right": "open",
   "license": "other-open",
   "keywords": [
@@ -38,8 +45,13 @@
   ],
   "related_identifiers": [
     {
-      "identifier": "10.5281/zenodo.23388839",
+      "identifier": "10.5281/zenodo.24459942",
       "relation": "isNewVersionOf",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://github.com/Pajat66/rmb-oil-price-transmission-china",
+      "relation": "isSupplementTo",
       "resource_type": "software"
     }
   ]

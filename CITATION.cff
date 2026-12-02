@@ -2,20 +2,28 @@ cff-version: 1.2.0
 message: "Cite this version of the October 2026 replication package."
 type: software
 title: "Renminbi-denominated oil-price movements and inflation dynamics across China's price system"
-version: 3.0.0
+version: 3.1.0
 repository-code: "https://github.com/Pajat66/rmb-oil-price-transmission-china"
+url: "https://github.com/Pajat66/rmb-oil-price-transmission-china/releases/tag/v3.1.0"
 authors:
   - family-names: Zhou
     given-names: Xuehua
+    affiliation: "School of Computer, North China Institute of Aerospace Engineering, Langfang, Hebei, China"
   - family-names: Zhang
     given-names: Baoping
+    affiliation: "School of Computer, North China Institute of Aerospace Engineering, Langfang, Hebei, China"
   - family-names: Li
     given-names: Zhongfan
+    affiliation: "School of Computer, North China Institute of Aerospace Engineering, Langfang, Hebei, China"
   - family-names: Yao
     given-names: Yuechao
+    affiliation: "School of Computer, North China Institute of Aerospace Engineering, Langfang, Hebei, China"
   - family-names: Zhang
     given-names: Hanming
+    affiliation: "School of Computer, North China Institute of Aerospace Engineering, Langfang, Hebei, China"
   - family-names: Wang
     given-names: Huijuan
+    affiliation: "School of Computer, North China Institute of Aerospace Engineering, Langfang, Hebei, China"
   - family-names: Yuan
     given-names: Quanbo
+    affiliation: "College of Intelligence and Computing, Tianjin University, Tianjin, China"

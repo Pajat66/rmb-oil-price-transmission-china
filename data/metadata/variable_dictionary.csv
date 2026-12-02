@@ -1,0 +1,66 @@
+﻿variable,sample,raw_field_or_formula,unit,frequency,historical_span,historical_valid,updated_first,updated_last,updated_valid,missing_n,transformation_or_reader,actual_consumers
+month,long,Month / Date / observation_date / 数据年月 / 指标横列日期,公历月初,月度,1998-01–2026-02,338,1998-01,2026-10,346,0,raw_readers.py → monthly_update.py,所有设计的日历键
+month,short,Month / Date / observation_date / 数据年月 / 指标横列日期,公历月初,月度,2015-01–2026-02,134,2015-01,2026-10,142,0,raw_readers.py → monthly_update.py,所有设计的日历键
+brent_usd,long,Europe Brent Spot Price FOB (Dollars per Barrel),USD/barrel,月度,1998-01–2026-02,338,1998-01,2026-10,346,0,raw_readers.py → monthly_update.py,主 LP、分项、Link1、稳定性、S15、S18 的上游；Fig 2
+brent_usd,short,Europe Brent Spot Price FOB (Dollars per Barrel),USD/barrel,月度,2015-01–2026-02,134,2015-01,2026-10,142,0,raw_readers.py → monthly_update.py,主 LP、分项、Link1、稳定性、S15、S18 的上游；Fig 2
+cny_per_usd,long,EXCHUS,CNY/USD,月度,1998-01–2026-02,338,1998-01,2026-10,346,0,raw_readers.py → monthly_update.py,主 LP、分项、Link1、稳定性、S15、S18 的上游；Fig 2
+cny_per_usd,short,EXCHUS,CNY/USD,月度,2015-01–2026-02,134,2015-01,2026-10,142,0,raw_readers.py → monthly_update.py,主 LP、分项、Link1、稳定性、S15、S18 的上游；Fig 2
+oil_rmb,long,brent_usd × cny_per_usd,CNY/barrel,月度,1998-01–2026-02,338,1998-01,2026-10,346,0,monthly_update.reconcile,水平值 Table 3/S3；变换后用于 LP/Link1；Fig 2
+oil_rmb,short,brent_usd × cny_per_usd,CNY/barrel,月度,2015-01–2026-02,134,2015-01,2026-10,142,0,monthly_update.reconcile,水平值 Table 3/S3；变换后用于 LP/Link1；Fig 2
+cpi_yoy,long,居民消费价格指数(上年同月=100),YoY index (previous-year same month = 100),月度,1998-01–2026-02,338,1998-01,2026-10,346,0,raw_readers.py → monthly_update.py,总体 CPI 主 LP、终端 CPI、稳定性、S15、S18、Fig 2
+cpi_yoy,short,居民消费价格指数(上年同月=100),YoY index (previous-year same month = 100),月度,2015-01–2026-02,134,2015-01,2026-10,142,0,raw_readers.py → monthly_update.py,总体 CPI 主 LP、终端 CPI、稳定性、S15、S18、Fig 2
+cpi_transport_comm_yoy,long,交通和通讯/交通和通信/交通通信类居民消费价格指数(上年同月=100),YoY index (previous-year same month = 100),月度,1998-01–2026-02,338,1998-01,2026-10,346,0,raw_readers.py → monthly_update.py,主表辅助字段；当前正式方程未读取
+cpi_transport_comm_yoy,short,交通和通讯/交通和通信/交通通信类居民消费价格指数(上年同月=100),YoY index (previous-year same month = 100),月度,2015-01–2026-02,134,2015-01,2026-10,142,0,raw_readers.py → monthly_update.py,主表辅助字段；当前正式方程未读取
+core_cpi_proxy_yoy,long,不包括食品和能源居民消费价格指数(上年同月=100),YoY index (previous-year same month = 100),月度,2021-01–2026-02,62,2021-01,2026-10,70,276,raw_readers.py → monthly_update.py,该列保存官方核心 CPI；当前正式方程未读取
+core_cpi_proxy_yoy,short,不包括食品和能源居民消费价格指数(上年同月=100),YoY index (previous-year same month = 100),月度,2021-01–2026-02,62,2021-01,2026-10,70,72,raw_readers.py → monthly_update.py,该列保存官方核心 CPI；当前正式方程未读取
+ppi_yoy,long,工业生产者出厂价格指数(上年同月=100),YoY index (previous-year same month = 100),月度,1998-01–2026-02,338,1998-01,2026-10,346,0,raw_readers.py → monthly_update.py,PPI 主 LP、Link2、终端 CPI、稳定性、S15、S18、Fig 2
+ppi_yoy,short,工业生产者出厂价格指数(上年同月=100),YoY index (previous-year same month = 100),月度,2015-01–2026-02,134,2015-01,2026-10,142,0,raw_readers.py → monthly_update.py,PPI 主 LP、Link2、终端 CPI、稳定性、S15、S18、Fig 2
+ppi_purchase_yoy,long,工业生产者购进价格指数(上年同月=100),YoY index (previous-year same month = 100),月度,1998-01–2026-02,338,1998-01,2026-10,346,0,raw_readers.py → monthly_update.py,S2/S3 历史诊断、S1/Fig 2
+ppi_purchase_yoy,short,工业生产者购进价格指数(上年同月=100),YoY index (previous-year same month = 100),月度,2015-01–2026-02,134,2015-01,2026-10,142,0,raw_readers.py → monthly_update.py,S2/S3 历史诊断、S1/Fig 2
+ppi_fuel_power_yoy,long,燃料、动力类购进价格指数(上年同月=100),YoY index (previous-year same month = 100),月度,1998-01–2026-02,338,1998-01,2026-10,346,0,raw_readers.py → monthly_update.py,Fuel 主 LP、Link2、终端 CPI、稳定性、S15、S18、Fig 2
+ppi_fuel_power_yoy,short,燃料、动力类购进价格指数(上年同月=100),YoY index (previous-year same month = 100),月度,2015-01–2026-02,134,2015-01,2026-10,142,0,raw_readers.py → monthly_update.py,Fuel 主 LP、Link2、终端 CPI、稳定性、S15、S18、Fig 2
+indust_va_yoy,long,规上工业增加值同比增长(%),%,月度,1998-07–2025-12,290,1998-07,2026-10,298,48,raw_readers.py → monthly_update.py,S17 缺失核算、历史诊断；无正式 LP 控制项
+indust_va_yoy,short,规上工业增加值同比增长(%),%,月度,2015-03–2025-12,110,2015-03,2026-10,118,24,raw_readers.py → monthly_update.py,S17 缺失核算、历史诊断；无正式 LP 控制项
+indust_va_cum_yoy,long,规上工业增加值累计增长(%),%,月度,1998-07–2026-02,304,1998-07,2026-10,312,34,raw_readers.py → monthly_update.py,Table 3/S3 历史滞后选择控制；S17；每年年初累计
+indust_va_cum_yoy,short,规上工业增加值累计增长(%),%,月度,2015-02–2026-02,122,2015-02,2026-10,130,12,raw_readers.py → monthly_update.py,Table 3/S3 历史滞后选择控制；S17；每年年初累计
+import_quantity_kg,short,第一数量；第一计量单位=千克；HS27090000,kg,月度,2015-01–2026-02,134,2015-01,2026-10,142,0,raw_readers.py → monthly_update.py,S1 Data，数量源值及单位价值上游
+import_value_cny,short,人民币；HS27090000,CNY,月度,2015-01–2026-02,134,2015-01,2026-10,142,0,raw_readers.py → monthly_update.py,S1 Data，金额源值及单位价值上游
+import_crude_oil_qty_10k_ton,short,import_quantity_kg / 10^7,"10,000 tonnes",月度,2015-01–2026-02,134,2015-01,2026-10,142,0,monthly_update.reconcile,Link1、Link2 的数量敏感性；S2、Fig 2
+import_crude_oil_value_100m_rmb,short,import_value_cny / 10^8,100 million CNY,月度,2015-01–2026-02,134,2015-01,2026-10,142,0,monthly_update.reconcile,单位价值上游，S2、Fig 2
+import_crude_oil_unit_price_yuan_per_kg,short,import_value_cny / import_quantity_kg,CNY/kg,月度,2015-01–2026-02,134,2015-01,2026-10,142,0,monthly_update.reconcile,Link1 因变量；Link2/终端 CPI 冲击；S2、Fig 2
+oil_rmb_source,long,canonical_layer.build_oil_rmb,文本标签,月度,1998-01–2026-02,338,1998-01,2026-10,346,0,canonical_layer.build_oil_rmb,canonical 溯源标记，回归不读取
+oil_rmb_source,short,canonical_layer.build_oil_rmb,文本标签,月度,2015-01–2026-02,134,2015-01,2026-10,142,0,canonical_layer.build_oil_rmb,canonical 溯源标记，回归不读取
+dlog_oil_rmb,long,100 × [ln(oil_rmb_t) − ln(oil_rmb_(t−1))],100 log points,月度,1998-02–2026-02,337,1998-02,2026-10,345,1,transformation_layer.transform,水平值 Table 3/S3；变换后用于 LP/Link1；Fig 2；主模型当前冲击
+dlog_oil_rmb,short,100 × [ln(oil_rmb_t) − ln(oil_rmb_(t−1))],100 log points,月度,2015-02–2026-02,133,2015-02,2026-10,141,1,transformation_layer.transform,水平值 Table 3/S3；变换后用于 LP/Link1；Fig 2；主模型当前冲击
+dlog_brent,long,100 × [ln(brent_usd_t) − ln(brent_usd_(t−1))],100 log points,月度,1998-02–2026-02,337,1998-02,2026-10,345,1,transformation_layer.transform,主 LP、分项、Link1、稳定性、S15、S18 的上游；Fig 2；等同变量的月度运动
+dlog_brent,short,100 × [ln(brent_usd_t) − ln(brent_usd_(t−1))],100 log points,月度,2015-02–2026-02,133,2015-02,2026-10,141,1,transformation_layer.transform,主 LP、分项、Link1、稳定性、S15、S18 的上游；Fig 2；等同变量的月度运动
+dlog_fx,long,100 × [ln(cny_per_usd_t) − ln(cny_per_usd_(t−1))],100 log points,月度,1998-02–2026-02,337,1998-02,2026-10,345,1,transformation_layer.transform,主 LP、分项、Link1、稳定性、S15、S18 的上游；Fig 2；等同变量的月度运动
+dlog_fx,short,100 × [ln(cny_per_usd_t) − ln(cny_per_usd_(t−1))],100 log points,月度,2015-02–2026-02,133,2015-02,2026-10,141,1,transformation_layer.transform,主 LP、分项、Link1、稳定性、S15、S18 的上游；Fig 2；等同变量的月度运动
+dlog_import_unit_price,short,100 × [ln(import_crude_oil_unit_price_yuan_per_kg_t) − ln(import_crude_oil_unit_price_yuan_per_kg_(t−1))],100 log points,月度,2015-02–2026-02,133,2015-02,2026-10,141,1,transformation_layer.transform,Link1 因变量；Link2/终端 CPI 冲击；S2、Fig 2；等同变量的月度运动
+dlog_import_quantity,short,100 × [ln(import_crude_oil_qty_10k_ton_t) − ln(import_crude_oil_qty_10k_ton_(t−1))],100 log points,月度,2015-02–2026-02,133,2015-02,2026-10,141,1,transformation_layer.transform,Link1、Link2 的数量敏感性；S2、Fig 2；等同变量的月度运动
+dlog_import_value,short,100 × [ln(import_crude_oil_value_100m_rmb_t) − ln(import_crude_oil_value_100m_rmb_(t−1))],100 log points,月度,2015-02–2026-02,133,2015-02,2026-10,141,1,transformation_layer.transform,单位价值上游，S2、Fig 2；等同变量的月度运动
+cpi_inflation,long,cpi_yoy − 100,% YoY,月度,1998-01–2026-02,338,1998-01,2026-10,346,0,transformation_layer.transform,总体 CPI 主 LP、终端 CPI、稳定性、S15、S18、Fig 2
+cpi_inflation,short,cpi_yoy − 100,% YoY,月度,2015-01–2026-02,134,2015-01,2026-10,142,0,transformation_layer.transform,总体 CPI 主 LP、终端 CPI、稳定性、S15、S18、Fig 2
+d_cpi_inflation,long,cpi_inflation_t − cpi_inflation_(t−1),percentage points,月度,1998-02–2026-02,337,1998-02,2026-10,345,1,transformation_layer.transform,总体 CPI 主 LP、终端 CPI、稳定性、S15、S18、Fig 2
+d_cpi_inflation,short,cpi_inflation_t − cpi_inflation_(t−1),percentage points,月度,2015-02–2026-02,133,2015-02,2026-10,141,1,transformation_layer.transform,总体 CPI 主 LP、终端 CPI、稳定性、S15、S18、Fig 2
+ppi_inflation,long,ppi_yoy − 100,% YoY,月度,1998-01–2026-02,338,1998-01,2026-10,346,0,transformation_layer.transform,PPI 主 LP、Link2、终端 CPI、稳定性、S15、S18、Fig 2
+ppi_inflation,short,ppi_yoy − 100,% YoY,月度,2015-01–2026-02,134,2015-01,2026-10,142,0,transformation_layer.transform,PPI 主 LP、Link2、终端 CPI、稳定性、S15、S18、Fig 2
+d_ppi_inflation,long,ppi_inflation_t − ppi_inflation_(t−1),percentage points,月度,1998-02–2026-02,337,1998-02,2026-10,345,1,transformation_layer.transform,PPI 主 LP、Link2、终端 CPI、稳定性、S15、S18、Fig 2
+d_ppi_inflation,short,ppi_inflation_t − ppi_inflation_(t−1),percentage points,月度,2015-02–2026-02,133,2015-02,2026-10,141,1,transformation_layer.transform,PPI 主 LP、Link2、终端 CPI、稳定性、S15、S18、Fig 2
+ppi_purchase_inflation,long,ppi_purchase_yoy − 100,% YoY,月度,1998-01–2026-02,338,1998-01,2026-10,346,0,transformation_layer.transform,S2/S3 历史诊断、S1/Fig 2
+ppi_purchase_inflation,short,ppi_purchase_yoy − 100,% YoY,月度,2015-01–2026-02,134,2015-01,2026-10,142,0,transformation_layer.transform,S2/S3 历史诊断、S1/Fig 2
+d_ppi_purchase_inflation,long,ppi_purchase_inflation_t − ppi_purchase_inflation_(t−1),percentage points,月度,1998-02–2026-02,337,1998-02,2026-10,345,1,transformation_layer.transform,S2/S3 历史诊断、S1/Fig 2
+d_ppi_purchase_inflation,short,ppi_purchase_inflation_t − ppi_purchase_inflation_(t−1),percentage points,月度,2015-02–2026-02,133,2015-02,2026-10,141,1,transformation_layer.transform,S2/S3 历史诊断、S1/Fig 2
+fuel_power_inflation,long,ppi_fuel_power_yoy − 100,% YoY,月度,1998-01–2026-02,338,1998-01,2026-10,346,0,transformation_layer.transform,Fuel 主 LP、Link2、终端 CPI、稳定性、S15、S18、Fig 2
+fuel_power_inflation,short,ppi_fuel_power_yoy − 100,% YoY,月度,2015-01–2026-02,134,2015-01,2026-10,142,0,transformation_layer.transform,Fuel 主 LP、Link2、终端 CPI、稳定性、S15、S18、Fig 2
+d_fuel_power_inflation,long,fuel_power_inflation_t − fuel_power_inflation_(t−1),percentage points,月度,1998-02–2026-02,337,1998-02,2026-10,345,1,transformation_layer.transform,Fuel 主 LP、Link2、终端 CPI、稳定性、S15、S18、Fig 2
+d_fuel_power_inflation,short,fuel_power_inflation_t − fuel_power_inflation_(t−1),percentage points,月度,2015-02–2026-02,133,2015-02,2026-10,141,1,transformation_layer.transform,Fuel 主 LP、Link2、终端 CPI、稳定性、S15、S18、Fig 2
+oil_rmb_yoy_pct,long,100 × [ln(oil_rmb_t) − ln(oil_rmb_(t−12))],100 log points,月度,1999-01–2026-02,326,1999-01,2026-10,334,12,monthly_update_audit.yoy；复用 phase15_common.calendar_lag,S2 对齐同比、Phase2A9 历史诊断
+oil_rmb_yoy_pct,short,100 × [ln(oil_rmb_t) − ln(oil_rmb_(t−12))],100 log points,月度,2015-01–2026-02,134,2015-01,2026-10,142,0,monthly_update_audit.yoy；复用 phase15_common.calendar_lag,S2 对齐同比、Phase2A9 历史诊断
+brent_yoy_pct,long,100 × [ln(brent_usd_t) − ln(brent_usd_(t−12))],100 log points,月度,1999-01–2026-02,326,1999-01,2026-10,334,12,monthly_update_audit.yoy；复用 phase15_common.calendar_lag,S2 对齐同比、Phase2A9 历史诊断
+brent_yoy_pct,short,100 × [ln(brent_usd_t) − ln(brent_usd_(t−12))],100 log points,月度,2015-01–2026-02,134,2015-01,2026-10,142,0,monthly_update_audit.yoy；复用 phase15_common.calendar_lag,S2 对齐同比、Phase2A9 历史诊断
+fx_yoy_pct,long,100 × [ln(cny_per_usd_t) − ln(cny_per_usd_(t−12))],100 log points,月度,1999-01–2026-02,326,1999-01,2026-10,334,12,monthly_update_audit.yoy；复用 phase15_common.calendar_lag,S2 对齐同比、Phase2A9 历史诊断
+fx_yoy_pct,short,100 × [ln(cny_per_usd_t) − ln(cny_per_usd_(t−12))],100 log points,月度,2015-01–2026-02,134,2015-01,2026-10,142,0,monthly_update_audit.yoy；复用 phase15_common.calendar_lag,S2 对齐同比、Phase2A9 历史诊断
+import_unit_price_yoy_pct,short,100 × [ln(import_crude_oil_unit_price_yuan_per_kg_t) − ln(import_crude_oil_unit_price_yuan_per_kg_(t−12))],100 log points,月度,2016-01–2026-02,122,2016-01,2026-10,130,12,monthly_update_audit.yoy；复用 phase15_common.calendar_lag,S2 对齐同比、Phase2A9 历史诊断
+import_quantity_yoy_pct,short,100 × [ln(import_crude_oil_qty_10k_ton_t) − ln(import_crude_oil_qty_10k_ton_(t−12))],100 log points,月度,2016-01–2026-02,122,2016-01,2026-10,130,12,monthly_update_audit.yoy；复用 phase15_common.calendar_lag,S2 对齐同比、Phase2A9 历史诊断
+import_value_yoy_pct,short,100 × [ln(import_crude_oil_value_100m_rmb_t) − ln(import_crude_oil_value_100m_rmb_(t−12))],100 log points,月度,2016-01–2026-02,122,2016-01,2026-10,130,12,monthly_update_audit.yoy；复用 phase15_common.calendar_lag,S2 对齐同比、Phase2A9 历史诊断

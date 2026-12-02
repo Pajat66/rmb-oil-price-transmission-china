@@ -1,5 +1,6 @@
 {
   "author_code_and_configuration": "MIT",
   "author_generated_statistical_results": "CC-BY-4.0",
-  "third_party_observations_and_derived_observation_tables": "Applicable provider terms; see data/manifests/sources_202610.csv."
+  "third_party_observations_and_derived_observation_tables": "Applicable provider terms; see data/manifests/sources_202610.csv.",
+  "canva_based_workflow": "The research exhibit is distributed as part of the archive. Any third-party design content retains its applicable terms."
 }

@@ -1,14 +1,19 @@
 """Retained S2/S3 runners and Link1 fixed-specification precision diagnostics."""
-import argparse
 import os
 from pathlib import Path
-import sys
 
-from reestimate_validation_202610 import AUDIT_ROOT, CORE, check_numeric
 
 import numpy as np
 import pandas as pd
 import statsmodels.api as sm
+
+ROOT = Path(__file__).resolve().parents[1]
+CORE = ROOT / "results/core"
+
+
+def check_numeric(actual, expected, *, atol=2e-12, rtol=2e-9):
+    np.testing.assert_allclose(actual, expected, atol=atol, rtol=rtol, equal_nan=True)
+
 
 COV_LAGS = (6, 12, 18)
 OIL_TERMS = [f"dlog_oil_rmb_lag{lag}" for lag in range(4)]
@@ -137,14 +142,3 @@ def link1_diagnostics(wave):
                                           row_term=term_a, column_term=term_b, covariance=matrix[a, b],
                                           enters_oil_sum=bool(weights[a] and weights[b])))
     return tuple(pd.DataFrame(rows) for rows in (summaries, cells, leads, contributions))
-
-
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("run_key")
-    parser.add_argument("vintage", choices=("old", "new"))
-    args = parser.parse_args()
-    work = AUDIT_ROOT / args.run_key / args.vintage
-    if not work.resolve().is_relative_to(AUDIT_ROOT.resolve()) or not work.is_dir():
-        raise ValueError("Expected the isolated worker directory")
-    historical(work)

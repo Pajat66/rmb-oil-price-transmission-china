@@ -1,0 +1,46 @@
+﻿number,caption,asset,input
+Table 1,"Variables, transformations, samples, and sources.",tables/Main_Tables.xlsx,Data S1 and source manifest
+Figure 1,Empirical workflow for the macroeconomic and customs analyses.,figures/Figure_01.pdf,Author-provided Canva source export
+Figure 2,Monthly data coverage and eligibility for local projections.,figures/Figure_02.pdf,Coverage and LP origin masks
+Figure 3,Empirical distributions of monthly oil-cost and inflation changes.,figures/Figure_03.pdf,Monthly distribution and Tukey box statistics
+Figure 4,Period associations with RMB-denominated oil-cost changes.,figures/Figure_04.pdf,39 primary LP estimates
+Table 2,Cumulative local-projection associations and joint response-window evidence.,tables/Main_Tables.xlsx,Primary cumulative coefficients and bootstrap joint tests
+Table 3,Direct paired differences in cumulative associations across price stages.,tables/Main_Tables.xlsx,Centered paired moving-block bootstrap contrasts
+Figure 5,Bootstrap distributions of cumulative associations across price stages.,figures/Figure_05.pdf,Cumulative moving-block bootstrap draws
+Figure 6,Bootstrap distributions of paired cumulative differences across price stages.,figures/Figure_06.pdf,Paired cumulative differences using shared draws
+Table 4,Equality restrictions for contemporaneous Brent-price and exchange-rate coefficients.,tables/Main_Tables.xlsx,39 within-equation Brent–exchange-rate restrictions
+Figure 7,Brent and exchange-rate coefficient paths across inflation indicators.,figures/Figure_07.pdf,Brent and exchange-rate coefficients
+Figure 8,Direct Brent–exchange-rate coefficient differences and HAC uncertainty.,figures/Figure_08.pdf,Within-equation HAC contrasts
+Table 5,Crude-oil import unit-value associations and import-quantity sensitivities.,tables/Main_Tables.xlsx,Link 1 distributed lags and Link 2 local projections
+Figure 9,Link 1 distributed-lag coefficients and cumulative import unit-value association.,figures/Figure_09.pdf,Link 1 distributed-lag results
+Figure 10,Link 2 cumulative import unit-value associations with Fuel inflation.,figures/Figure_10.pdf,Link 2 Fuel estimates and draws
+Figure 11,Link 2 cumulative import unit-value associations with producer-price inflation.,figures/Figure_11.pdf,Link 2 PPI estimates and draws
+Table 6,"Formal parameter stability, recursive endpoint drift, and rolling diagnostics.",tables/Main_Tables.xlsx,"Formal stability tests, recursive endpoints and rolling-window evidence"
+Figure 12,Temporal variation in rolling-window oil-cost coefficients.,figures/Figure_12.pdf,Rolling-window estimation paths
+Figure 13,Recursive coefficient ranges and endpoint comparisons.,figures/Figure_13.pdf,Recursive paths and paired HAC endpoints
+Figure 14,Bootstrap-calibrated parameter-stability diagnostics.,figures/Figure_14.pdf,"Sup-Wald, CUSUM and Hansen tests"
+Table S1,"Variable definitions, data sources, coverage, and availability.",supplementary/Tables/Table_S1.xlsx,October 2026 data and sealed results
+Table S2,Augmented Dickey–Fuller and KPSS stationarity diagnostics.,supplementary/Tables/Table_S2.xlsx,October 2026 data and sealed results
+Table S3,"Distributed-lag specification, lag-selection, and residual diagnostics.",supplementary/Tables/Table_S3.xlsx,October 2026 data and sealed results
+Table S4,Period-specific stationary local-projection estimates and HAC inference sensitivities.,supplementary/Tables/Table_S4.xlsx,October 2026 data and sealed results
+Table S5,"Cumulative local-projection associations, intervals, and corresponding inferential results.",supplementary/Tables/Table_S5.xlsx,October 2026 data and sealed results
+Table S6,Joint local-projection response-window tests and robustness results.,supplementary/Tables/Table_S6.xlsx,October 2026 data and sealed results
+Table S7,Direct paired cumulative contrasts across price stages and bootstrap sensitivity analyses.,supplementary/Tables/Table_S7.xlsx,October 2026 data and sealed results
+Table S8,Contemporaneous Brent-price and exchange-rate component estimates and equality-restriction tests.,supplementary/Tables/Table_S8.xlsx,October 2026 data and sealed results
+Table S9,Multicollinearity and regression-design diagnostics for the component specifications.,supplementary/Tables/Table_S9.xlsx,October 2026 data and sealed results
+Table S10,Link 1 distributed-lag estimates for crude-oil import unit-value changes.,supplementary/Tables/Table_S10.xlsx,October 2026 data and sealed results
+Table S11,"Link 2 import unit-value local projections for Fuel and PPI, including quantity-control checks.",supplementary/Tables/Table_S11.xlsx,October 2026 data and sealed results
+Table S12,Downstream CPI specifications in the customs sample.,supplementary/Tables/Table_S12.xlsx,October 2026 data and sealed results
+Table S13,Formal parameter-stability tests and dependent-wild-bootstrap inference.,supplementary/Tables/Table_S13.xlsx,October 2026 data and sealed results
+Table S14,"Rolling and recursive local-projection estimates, window-length sensitivity, and endpoint diagnostics.",supplementary/Tables/Table_S14.xlsx,October 2026 data and sealed results
+Table S15,Future-oil-change placebo and reverse-predictive association diagnostics.,supplementary/Tables/Table_S15.xlsx,October 2026 data and sealed results
+Table S16,Normalized absolute cumulative association shares for Fuel and PPI.,supplementary/Tables/Table_S16.xlsx,October 2026 data and sealed results
+Table S17,"Equation-specific samples, calendar eligibility, and industrial-activity control availability.",supplementary/Tables/Table_S17.xlsx,October 2026 data and sealed results
+Table S18,"Lag-order sensitivity of stationary local projections, cumulative associations, and direct price-stage contrasts.",supplementary/Tables/Table_S18.xlsx,October 2026 data and sealed results
+Table S19,Sensitivity of cumulative associations and paired price-stage contrasts to extreme-period exclusions.,supplementary/Tables/Table_S19.xlsx,October 2026 data and sealed results
+Table S20,"Cumulative LP associations for positive and signed negative oil-cost movements, with paired tests and design diagnostics.",supplementary/Tables/Table_S20.xlsx,October 2026 data and sealed results
+Table S21,"Link 1 lag-sum precision, HAC covariance decomposition, and exploratory high-influence-month analysis.",supplementary/Tables/Table_S21.xlsx,October 2026 data and sealed results
+Figure S1,Rolling-window LP period coefficient paths and individual HAC intervals.,supplementary/Figures/Figure_S1.pdf,October 2026 data and sealed results
+Figure S2,Recursive LP period coefficient paths and individual HAC intervals.,supplementary/Figures/Figure_S2.pdf,October 2026 data and sealed results
+Figure S3,Rolling paired cumulative price-stage contrasts at the six-month horizon (h = 6).,supplementary/Figures/Figure_S3.pdf,October 2026 data and sealed results
+Data S1,"Monthly observations, variable transformations, and figure-supporting data. The accompanying figure number crosswalk links the manuscript figures to the replication files.",supplementary/Data/Data_S1.xlsx,October 2026 data and sealed results
